@@ -1,0 +1,85 @@
+{
+  "manifest_version": 3,
+  "name": "Netah",
+  "version": "0.4.0",
+  "description": "Removes 'open the app' popups on Facebook/Instagram mobile web, opens Messenger in a mobile-friendly desktop-web bridge tab, and opens Facebook story creation in a desktop composer tab.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "netah@ibrahim.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
+  },
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://*.messenger.com/*",
+    "*://*.instagram.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "desktop_ua", "enabled": true, "path": "rules/desktop-ua.json" }
+    ]
+  },
+  "background": { "scripts": ["src/urls.js", "src/background.js"] },
+  "options_ui": { "page": "src/options.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://m.facebook.com/*",
+        "*://mbasic.facebook.com/*",
+        "*://www.facebook.com/*",
+        "*://web.facebook.com/*",
+        "*://free.facebook.com/*"
+      ],
+      "exclude_matches": ["*://www.facebook.com/stories/*"],
+      "js": ["src/core.js", "src/linkguard.js", "src/rules-facebook.js", "src/messenger-trigger.js", "src/story-trigger.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://www.instagram.com/*", "*://instagram.com/*"],
+      "js": ["src/core.js", "src/linkguard.js", "src/rules-instagram.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://m.facebook.com/*",
+        "*://mbasic.facebook.com/*",
+        "*://www.facebook.com/*",
+        "*://web.facebook.com/*",
+        "*://free.facebook.com/*",
+        "*://www.instagram.com/*",
+        "*://instagram.com/*"
+      ],
+      "exclude_matches": ["*://www.facebook.com/stories/*"],
+      "js": ["src/page-guard.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.messenger.com/*"],
+      "js": ["src/patch-ua.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.messenger.com/*"],
+      "js": ["src/core.js", "src/messenger-skin.js"],
+      "css": ["src/skin.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://www.facebook.com/stories/*"],
+      "js": ["src/patch-ua.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://www.facebook.com/stories/*"],
+      "js": ["src/story-bridge.js"],
+      "css": ["src/story-bridge.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

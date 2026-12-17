@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Netah</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.45 system-ui, sans-serif; padding: 16px; max-width: 620px; margin: 0 auto; }
+    h2 { margin: 0 0 12px; font-size: 21px; }
+    h3 { margin: 22px 0 8px; font-size: 16px; }
+    label { display: block; margin: 14px 0; }
+    label input { margin-right: 8px; transform: scale(1.15); }
+    .hint { opacity: .75; font-size: 13px; margin: 4px 0 0 26px; }
+    button { padding: 10px 14px; font-size: 15px; margin: 4px 6px 4px 0; }
+    code { font-size: 13px; }
+    #status { min-height: 1.4em; font-size: 13px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <h2>Netah</h2>
+
+  <h3>General</h3>
+  <label><input type="checkbox" id="skin"> Use the mobile skin for the Messenger desktop bridge</label>
+  <p class="hint">If Messenger ever looks wrong, turn this off and reload the Messenger tab. Messenger will then load in its normal desktop layout.</p>
+
+  <label><input type="checkbox" id="fab"> Always show the floating “Messages” button on Facebook</label>
+  <p class="hint">Long-press the button to teach the extension which icon opens Messenger.</p>
+
+  <label><input type="checkbox" id="debug"> Show the on-page debug panel and console logging</label>
+  <p class="hint">The debug panel also appears automatically when a page URL contains <code>?mfdebug=1</code>.</p>
+
+  <h3>Maintenance</h3>
+  <p><button id="clear" type="button">Clear learned Messenger icon selectors</button> <span id="n"></span></p>
+  <p><button id="reset" type="button">Forget remembered Messenger tab ID</button></p>
+  <p id="status"></p>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+html[data-mf-skin] [data-mf-hide] { display: none !important; }
+
+html[data-mf-skin] [data-mf-keep] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  max-height: var(--mf-vh, 100dvh) !important;
+  flex: 1 1 auto !important;
+}
+
+html[data-mf-skin],
+html[data-mf-skin] body {
+  height: var(--mf-vh, 100dvh) !important;
+  max-height: var(--mf-vh, 100dvh) !important;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+html[data-mf-skin] body { box-sizing: border-box; }
+
+/*
+ * Thread view: Messenger leaves [role="main"] at height 0 at phone widths
+ * until a wider desktop layout kicks in. Anchor it below the back bar instead.
+ * (If any ancestor creates a containing block, tune this rule after device testing.)
+ */
+html[data-mf-skin][data-mf-view="thread"] [role="main"] {
+  position: fixed !important;
+  top: calc(48px + env(safe-area-inset-top, 0px)) !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  visibility: visible !important;
+  z-index: 1 !important;
+}
+/* Messenger wraps the thread body in a visibility:hidden layer at phone widths. */
+html[data-mf-skin][data-mf-view="thread"] [role="main"] * {
+  visibility: visible !important;
+}
+
+/*
+ * Messenger's desktop layout puts the thread inside an absolutely-positioned,
+ * content-sized wrapper (300px wide, 128px tall on a 414px screen). Make that
+ * wrapper a normal full-size flex child so the message log and composer fill
+ * the screen. [data-pagelet] is far more stable than Meta's generated classes.
+ */
+html[data-mf-skin][data-mf-view="thread"] [role="main"] div:has(> [data-pagelet="MWInboxDetail_MessageList"]) {
+  position: static !important;
+  inset: auto !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  visibility: visible !important;
+}
+html[data-mf-skin][data-mf-view="thread"] [role="main"] [data-pagelet="MWInboxDetail_MessageList"] {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+}
+html[data-mf-skin][data-mf-view="thread"] [role="main"] [role="log"] {
+  min-height: 0 !important;
+}
+
+html[data-mf-skin][data-mf-view="inbox"] #mf-bar { display: none; }
+/* Messenger hides the Thread list with visibility:hidden on encrypted-thread routes. */
+html[data-mf-skin][data-mf-view="inbox"] [role="navigation"],
+html[data-mf-skin][data-mf-view="inbox"] [role="navigation"] * {
+  visibility: visible !important;
+}
+html[data-mf-skin][data-mf-view="inbox"] [role="navigation"] {
+  position: static !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: calc(var(--mf-vh, 100dvh) - 16px) !important;
+  max-height: calc(var(--mf-vh, 100dvh) - 16px) !important;
+  min-height: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+#mf-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483000;
+  height: calc(48px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid rgba(128, 128, 128, .3);
+}
+#mf-bar button {
+  background: none;
+  border: 0;
+  font: 600 17px sans-serif;
+  color: #0a7cff;
+  min-height: 48px;
+  padding: 0 16px;
+}
+@media (prefers-color-scheme: dark) {
+  #mf-bar { background: #18191a; }
+}
+
+/* Tap targets and composer */
+html[data-mf-skin] a[href^="/t/"],
+html[data-mf-skin] a[href^="/e2ee/t/"] { min-height: 56px; }
+html[data-mf-skin] [data-mf-keep] [role="button"] { min-width: 40px; min-height: 40px; }
+html[data-mf-skin] [role="textbox"][contenteditable="true"] {
+  font-size: 16px !important;
+  max-height: 35vh;
+  overflow-y: auto;
+}
+html[data-mf-skin] input,
+html[data-mf-skin] textarea { font-size: 16px !important; } /* avoid zoom-on-focus */

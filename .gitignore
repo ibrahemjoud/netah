@@ -1,0 +1,4 @@
+# Build artifacts
+*.zip
+web-ext-artifacts/
+node_modules/
