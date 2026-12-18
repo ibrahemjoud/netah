@@ -1,7 +1,6 @@
-// Desktop story composer helpers for Facebook /stories/create on a phone.
+// Dismiss Firefox's "Push notifications request" alertdialog. Its modal backdrop
+// dims the desktop story composer and the facebook.com/messages bridge.
 (() => {
-  // Firefox's "Push notifications request" alertdialog ships with a full-screen
-  // dim backdrop that makes the composer unusable. Dismiss that notice only.
   const clicked = new WeakSet();
   let scheduled = false;
 

@@ -1,29 +1,50 @@
 {
   "manifest_version": 3,
   "name": "Netah",
-  "version": "0.4.0",
-  "description": "Removes 'open the app' popups on Facebook/Instagram mobile web, opens Messenger in a mobile-friendly desktop-web bridge tab, and opens Facebook story creation in a desktop composer tab.",
+  "version": "0.7.0",
+  "description": "Removes app popups on Facebook/Instagram mobile web, opens Messenger and Facebook Stories in desktop-web bridge tabs, and opens app-walled Reddit pages in old Reddit desktop view.",
   "browser_specific_settings": {
     "gecko": {
       "id": "netah@ibrahim.local",
       "strict_min_version": "142.0",
-      "data_collection_permissions": { "required": ["none"] }
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     },
-    "gecko_android": { "strict_min_version": "142.0" }
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
   },
-  "permissions": ["storage", "declarativeNetRequest"],
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
   "host_permissions": [
     "*://*.facebook.com/*",
-    "*://*.messenger.com/*",
-    "*://*.instagram.com/*"
+    "*://*.instagram.com/*",
+    "*://*.reddit.com/*"
   ],
   "declarative_net_request": {
     "rule_resources": [
-      { "id": "desktop_ua", "enabled": true, "path": "rules/desktop-ua.json" }
+      {
+        "id": "desktop_ua",
+        "enabled": true,
+        "path": "rules/desktop-ua.json"
+      }
     ]
   },
-  "background": { "scripts": ["src/urls.js", "src/background.js"] },
-  "options_ui": { "page": "src/options.html", "open_in_tab": true },
+  "background": {
+    "scripts": [
+      "src/urls.js",
+      "src/background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  },
   "content_scripts": [
     {
       "matches": [
@@ -33,13 +54,30 @@
         "*://web.facebook.com/*",
         "*://free.facebook.com/*"
       ],
-      "exclude_matches": ["*://www.facebook.com/stories/*"],
-      "js": ["src/core.js", "src/linkguard.js", "src/rules-facebook.js", "src/messenger-trigger.js", "src/story-trigger.js"],
+      "exclude_matches": [
+        "*://www.facebook.com/stories/*",
+        "*://www.facebook.com/messages",
+        "*://www.facebook.com/messages/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/linkguard.js",
+        "src/rules-facebook.js",
+        "src/messenger-trigger.js",
+        "src/story-trigger.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://www.instagram.com/*", "*://instagram.com/*"],
-      "js": ["src/core.js", "src/linkguard.js", "src/rules-instagram.js"],
+      "matches": [
+        "*://www.instagram.com/*",
+        "*://instagram.com/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/linkguard.js",
+        "src/rules-instagram.js"
+      ],
       "run_at": "document_start"
     },
     {
@@ -52,33 +90,89 @@
         "*://www.instagram.com/*",
         "*://instagram.com/*"
       ],
-      "exclude_matches": ["*://www.facebook.com/stories/*"],
-      "js": ["src/page-guard.js"],
+      "exclude_matches": [
+        "*://www.facebook.com/stories/*",
+        "*://www.facebook.com/messages",
+        "*://www.facebook.com/messages/*"
+      ],
+      "js": [
+        "src/page-guard.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
-      "matches": ["*://*.messenger.com/*"],
-      "js": ["src/patch-ua.js"],
+      "matches": [
+        "*://www.facebook.com/messages",
+        "*://www.facebook.com/messages/*"
+      ],
+      "js": [
+        "src/patch-ua.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
-      "matches": ["*://*.messenger.com/*"],
-      "js": ["src/core.js", "src/messenger-skin.js"],
-      "css": ["src/skin.css"],
+      "matches": [
+        "*://www.facebook.com/messages",
+        "*://www.facebook.com/messages/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/browser-notice.js",
+        "src/messenger-skin.js"
+      ],
+      "css": [
+        "src/skin.css"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://www.facebook.com/stories/*"],
-      "js": ["src/patch-ua.js"],
+      "matches": [
+        "*://www.facebook.com/stories/*"
+      ],
+      "js": [
+        "src/patch-ua.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
-      "matches": ["*://www.facebook.com/stories/*"],
-      "js": ["src/story-bridge.js"],
-      "css": ["src/story-bridge.css"],
+      "matches": [
+        "*://www.facebook.com/stories/*"
+      ],
+      "js": [
+        "src/browser-notice.js"
+      ],
+      "css": [
+        "src/story-bridge.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://www.reddit.com/*",
+        "*://reddit.com/*",
+        "*://m.reddit.com/*",
+        "*://new.reddit.com/*",
+        "*://sh.reddit.com/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/reddit-trigger.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://old.reddit.com/*"
+      ],
+      "js": [
+        "src/reddit-skin.js"
+      ],
+      "css": [
+        "src/reddit-skin.css"
+      ],
       "run_at": "document_start"
     }
   ]

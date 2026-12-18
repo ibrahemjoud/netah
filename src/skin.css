@@ -51,7 +51,8 @@ html[data-mf-skin][data-mf-view="thread"] [role="main"] * {
  * wrapper a normal full-size flex child so the message log and composer fill
  * the screen. [data-pagelet] is far more stable than Meta's generated classes.
  */
-html[data-mf-skin][data-mf-view="thread"] [role="main"] div:has(> [data-pagelet="MWInboxDetail_MessageList"]) {
+html[data-mf-skin][data-mf-view="thread"] [role="main"] div:has(> [data-pagelet="MWInboxDetail_MessageList"]),
+html[data-mf-skin][data-mf-view="thread"] [role="main"] div[aria-hidden="true"]:has([role="log"]) {
   position: static !important;
   inset: auto !important;
   flex: 1 1 auto !important;
@@ -79,6 +80,12 @@ html[data-mf-skin][data-mf-view="thread"] [role="main"] [role="log"] {
 }
 
 html[data-mf-skin][data-mf-view="inbox"] #mf-bar { display: none; }
+/* facebook.com/messages reserves 56px for its desktop header via top:56px on the chat wrapper. */
+html[data-mf-skin][data-mf-view="inbox"] [data-mf-keep] { top: 0 !important; }
+html[data-mf-skin][data-mf-view="inbox"] div[data-mf-keep]:has(> [role="navigation"]) {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
 /* Messenger hides the Thread list with visibility:hidden on encrypted-thread routes. */
 html[data-mf-skin][data-mf-view="inbox"] [role="navigation"],
 html[data-mf-skin][data-mf-view="inbox"] [role="navigation"] * {
@@ -122,8 +129,8 @@ html[data-mf-skin][data-mf-view="inbox"] [role="navigation"] {
 }
 
 /* Tap targets and composer */
-html[data-mf-skin] a[href^="/t/"],
-html[data-mf-skin] a[href^="/e2ee/t/"] { min-height: 56px; }
+html[data-mf-skin] a[href^="/messages/t/"],
+html[data-mf-skin] a[href^="/messages/e2ee/t/"] { min-height: 56px; }
 html[data-mf-skin] [data-mf-keep] [role="button"] { min-width: 40px; min-height: 40px; }
 html[data-mf-skin] [role="textbox"][contenteditable="true"] {
   font-size: 16px !important;

@@ -13,8 +13,14 @@
       ]
     },
     "condition": {
-      "urlFilter": "||messenger.com",
-      "resourceTypes": ["main_frame", "sub_frame", "xmlhttprequest", "script", "other"]
+      "urlFilter": "||www.facebook.com/messages",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "script",
+        "other"
+      ]
     }
   },
   {
@@ -32,7 +38,13 @@
     },
     "condition": {
       "urlFilter": "||www.facebook.com/stories/",
-      "resourceTypes": ["main_frame", "sub_frame", "xmlhttprequest", "script", "other"]
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest",
+        "script",
+        "other"
+      ]
     }
   }
 ]

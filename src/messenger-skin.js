@@ -48,10 +48,10 @@
     const p = location.pathname;
     let focus = null;
     try { focus = new URLSearchParams(location.search).get("focus_target"); } catch (_) {}
-    // Messenger's own "Chats" link is /t/<id>/?focus_target=1 (same path as a thread).
-    if (focus === "1" && /^\/t\//.test(p)) return "inbox";
-    if (/^\/(?:e2ee\/)?t\//.test(p)) return "thread";
-    if (/^\/(?:inbox\/?)?$/.test(p)) return "inbox";
+    // Messenger's own "Chats" link is /messages/t/<id>/?focus_target=1 (same path as a thread).
+    if (focus === "1" && /^\/messages\/(?:e2ee\/)?t\//.test(p)) return "inbox";
+    if (/^\/messages\/(?:e2ee\/)?t\//.test(p)) return "thread";
+    if (/^\/messages\/?$/.test(p)) return "inbox";
     return null;
   };
 
@@ -97,7 +97,7 @@
   };
 
   // --- find the structural pane we want ---
-  const THREAD_LINKS = 'a[href^="/t/"], a[href^="/e2ee/t/"], a[href*="messenger.com/t/"]';
+  const THREAD_LINKS = 'a[href^="/messages/t/"], a[href^="/messages/e2ee/t/"], a[href*="facebook.com/messages/t/"], a[href*="facebook.com/messages/e2ee/t/"]';
   const COMPOSER = '[role="textbox"][contenteditable="true"]';
 
   const pickMain = () => {
